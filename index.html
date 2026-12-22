@@ -3433,6 +3433,47 @@
     .logo-mark::after {
       display: none;
     }
+
+    .loc-row {
+      display: flex;
+      gap: .65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .loc-row input {
+      flex: 1 1 240px;
+    }
+
+    .loc-btn {
+      border: 1.5px solid #2e5a44;
+      background: #edf5ef;
+      color: #1f3b2c;
+      font-family: 'Outfit', sans-serif;
+      font-size: .86rem;
+      font-weight: 600;
+      padding: .72rem 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .loc-btn:hover {
+      background: #2e5a44;
+      color: #fff;
+    }
+
+    .loc-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .loc-status {
+      font-size: .79rem;
+      color: var(--gray);
+      margin-top: .25rem;
+    }
   </style>
 </head>
 
@@ -3963,6 +4004,14 @@
               </select>
             </div>
             <div class="field form-full">
+              <label>Live Location Pin (optional — helps our rider find you fast)</label>
+              <div class="loc-row">
+                <button type="button" class="loc-btn" id="shareLocationBtn">📍 Share My Live Location</button>
+                <input type="text" id="flocation" placeholder="Tap button to attach your Google Maps pin" readonly />
+              </div>
+              <p class="loc-status" id="locationStatus">Allow location access when prompted to attach a clickable Google Maps pin to your WhatsApp order.</p>
+            </div>
+            <div class="field form-full">
               <label>Services Required *</label>
               <div class="services-check">
                 <label class="check-item"><input type="checkbox" name="svc" value="Clothes Laundry" /><span>👕 Clothes
@@ -4388,6 +4437,48 @@
       });
     });
 
+    // ── LIVE LOCATION SHARING ──
+    const shareLocationBtn = document.getElementById('shareLocationBtn');
+    const locationInput = document.getElementById('flocation');
+    const locationStatus = document.getElementById('locationStatus');
+    shareLocationBtn?.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        locationStatus.textContent = 'Your browser does not support GPS location sharing. Your building and room details will still be sent.';
+        locationStatus.style.color = '#a12828';
+        return;
+      }
+      shareLocationBtn.disabled = true;
+      shareLocationBtn.textContent = '📡 Getting live location...';
+      locationStatus.textContent = 'Please allow location permission if your browser asks.';
+      locationStatus.style.color = 'var(--gray)';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy || 0);
+          const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+          locationInput.value = mapsUrl;
+          shareLocationBtn.disabled = false;
+          shareLocationBtn.textContent = '✅ Live Location Attached';
+          locationStatus.innerHTML = `Location ready (±${acc}m accuracy) · <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Preview pin on Google Maps</a>`;
+          locationStatus.style.color = '#1b5e20';
+        },
+        (err) => {
+          shareLocationBtn.disabled = false;
+          shareLocationBtn.textContent = '📍 Share My Live Location';
+          const reasons = {
+            1: 'Location permission was denied. Enable location in your browser settings or just use Building & Room.',
+            2: 'Location is currently unavailable. Try turning on GPS or continue with Building & Room.',
+            3: 'Location request timed out. Tap again or continue with Building & Room.'
+          };
+          locationStatus.textContent = reasons[err.code] || 'Could not get live location. Continue with Building & Room.';
+          locationStatus.style.color = '#a12828';
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    });
+
     // ── WHATSAPP BOOKING ──
     document.getElementById('bookingForm')?.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -4405,6 +4496,7 @@
       const room = document.getElementById('froom').value.trim();
       const floor = document.getElementById('ffloor').value.trim() || 'N/A';
       const time = document.getElementById('ftime').value || 'Not specified';
+      const liveLocation = document.getElementById('flocation')?.value.trim() || 'Not shared';
       const notes = document.getElementById('fnotes').value.trim() || 'None';
       const orderDetails = [
         `Name: ${name}`,
@@ -4414,6 +4506,7 @@
         `Room / house: ${room}`,
         `Floor / level: ${floor}`,
         `Picking time: ${time}`,
+        `Live location pin: ${liveLocation}`,
         `Services: ${svcs}`,
         `Special instructions: ${notes}`
       ].join('\n');
@@ -4439,6 +4532,7 @@
           ['Room / house', room],
           ['Floor / level', floor],
           ['Picking time', time],
+          ['Live location', liveLocation],
           ['Services', svcs],
           ['Special instructions', notes]
         ].forEach(([label, value]) => {
