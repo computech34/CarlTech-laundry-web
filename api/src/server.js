@@ -146,7 +146,7 @@ function createApplication({ payments, mongoClient }) {
     }
   }));
   app.use(express.json({ limit: '20kb' }));
-  const allowedOrigins = (process.env.WEBSITE_ORIGINS || 'https://computech34.github.io,http://localhost:5500,http://localhost:8080')
+  const allowedOrigins = (process.env.WEBSITE_ORIGINS || 'https://carltechlaundryhub.online,https://www.carltechlaundryhub.online,https://computech34.github.io,http://localhost:5500,http://localhost:8080')
     .split(',')
     .map(origin => origin.trim())
     .filter(Boolean);

@@ -32,6 +32,27 @@ export function normalizeKenyanPhone(value) {
   return normalized;
 }
 
+const ALLOWED_TIMES = new Set([
+  '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
+  '12:00 PM', '1:00 PM', '2:00 PM', '2:30 PM (Last picking slot)',
+  'Not specified'
+]);
+
+function parseSchedule(body) {
+  const rawDate = text(body.date, 'Picking date', 10, true);
+  let date = '';
+  if (rawDate) {
+    const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? new Date(`${rawDate}T00:00:00Z`) : null;
+    if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== rawDate) {
+      throw new Error('Enter a valid picking date.');
+    }
+    date = rawDate;
+  }
+  const time = text(body.time, 'Picking time', 40, true) || 'Not specified';
+  if (!ALLOWED_TIMES.has(time)) throw new Error('Select a valid picking time.');
+  return { date, time };
+}
+
 export function validatePaymentRequest(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new Error('Enter your order details before requesting payment.');
@@ -47,21 +68,12 @@ export function validatePaymentRequest(body) {
   if (services.some(service => typeof service !== 'string' || !ALLOWED_SERVICES.has(service))) {
     throw new Error('The order contains an invalid service.');
   }
-  const date = text(body.date, 'Picking date', 10);
-  const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
-  if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
-    throw new Error('Enter a valid picking date.');
-  }
-  const allowedTimes = new Set([
-    '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
-    '12:00 PM', '1:00 PM', '2:00 PM', '2:30 PM (Last picking slot)'
-  ]);
-  const time = text(body.time, 'Picking time', 40);
-  if (!allowedTimes.has(time)) throw new Error('Select a valid picking time.');
+  const { date, time } = parseSchedule(body);
   const email = text(body.email, 'Email', 254, true);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('Enter a valid email address.');
   }
+  const location = text(body.location, 'Live location', 200, true);
 
   return {
     name: text(body.name, 'Name', 120),
@@ -73,6 +85,7 @@ export function validatePaymentRequest(body) {
     floor: text(body.floor || 'N/A', 'Floor / level', 80),
     date,
     time,
+    location,
     services,
     notes: text(body.notes || 'None', 'Special instructions', 500),
     amount
@@ -98,21 +111,12 @@ export function validateDeliveryOrder(body) {
   if (services.some(service => typeof service !== 'string' || !ALLOWED_SERVICES.has(service))) {
     throw new Error('The order contains an invalid service.');
   }
-  const date = text(body.date, 'Picking date', 10);
-  const parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null;
-  if (!parsedDate || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
-    throw new Error('Enter a valid picking date.');
-  }
-  const allowedTimes = new Set([
-    '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM',
-    '12:00 PM', '1:00 PM', '2:00 PM', '2:30 PM (Last picking slot)'
-  ]);
-  const time = text(body.time, 'Picking time', 40);
-  if (!allowedTimes.has(time)) throw new Error('Select a valid picking time.');
+  const { date, time } = parseSchedule(body);
   const email = text(body.email, 'Email', 254, true);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('Enter a valid email address.');
   }
+  const location = text(body.location, 'Live location', 200, true);
 
   const phone = normalizeKenyanPhone(body.phone);
   const payerPhone = body.payerPhone ? normalizeKenyanPhone(body.payerPhone) : phone;
@@ -127,6 +131,7 @@ export function validateDeliveryOrder(body) {
     floor: text(body.floor || 'N/A', 'Floor / level', 80),
     date,
     time,
+    location,
     services,
     notes: text(body.notes || 'None', 'Special instructions', 500),
     amount,

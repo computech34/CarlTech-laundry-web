@@ -3,7 +3,7 @@ services:
     name: carltech-payment-api
     runtime: node
     rootDir: api
-    plan: starter
+    plan: free
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
@@ -33,4 +33,4 @@ services:
       - key: MPESA_CALLBACK_SECRET
         generateValue: true
       - key: WEBSITE_ORIGINS
-        value: https://computech34.github.io
+        value: https://carltechlaundryhub.online,https://www.carltechlaundryhub.online,https://computech34.github.io
