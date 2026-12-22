@@ -3495,6 +3495,33 @@
       color: var(--gray);
       margin-top: .25rem;
     }
+
+    .ba-wrap {
+      height: auto !important;
+      aspect-ratio: 16 / 10;
+    }
+
+    .ba-before img,
+    .ba-after img,
+    .service-photo > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .ba-before img {
+      filter: brightness(.84) saturate(.88);
+    }
+
+    .ba-after img {
+      filter: brightness(1.02) saturate(1.08) contrast(1.03);
+    }
+
+    .svc-ico {
+      object-fit: cover;
+      object-position: center;
+    }
   </style>
 </head>
 
@@ -3843,12 +3870,25 @@
 
       <!-- 6. FLOOR CLEANING -->
       <div class="svc-card">
-        <div class="ba-wrap service-photo" data-caption="Tile &amp; hard-floor care">
-          <img src="dirty floor.webp" alt="Tile floor ready for a professional deep clean"
-            onerror="this.onerror=null;this.src='https://placehold.co/700x220/616161/eee?text=Floor+Care'" />
+        <div class="ba-wrap" data-slider>
+          <div class="ba-before">
+            <img src="dirty%20floor.webp" alt="Dirty tile floor before deep cleaning"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/616161/eee?text=Dirty+Floor'" />
+          </div>
+          <div class="ba-after">
+            <img src="floor-clean.jpg" alt="Spotless gleaming tile floor after cleaning"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/1565c0/fff?text=Clean+Floor'" />
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+          <div class="ba-handle"><svg viewBox="0 0 24 24">
+              <path d="M8 5l-1.5 1.5L11 11H2v2h9l-4.5 4.5L8 19l7-7-7-7zm8 0v14h2V5h-2z" />
+            </svg></div>
+          <div class="ba-hint">← Drag to compare →</div>
         </div>
         <div class="svc-body">
-          <img class="svc-ico" src="dirty%20floor%202.webp" alt="Tile floor ready for deep cleaning" loading="lazy"
+          <img class="svc-ico" src="floor-clean.jpg" alt="Spotless gleaming tile floor" loading="lazy"
             onerror="this.onerror=null;this.src='https://placehold.co/160x160/e9ece4/344b38?text=Floor+Care'" />
           <h3>Floor Cleaning</h3>
           <p>Professional scrubbing and mopping for tiles, concrete and hardwood floors of any room size.</p>
@@ -3859,9 +3899,22 @@
 
       <!-- 7. WINDOW CLEANING -->
       <div class="svc-card">
-        <div class="ba-wrap service-photo" data-caption="Streak-free window care">
-          <img src="window%20cleaning.jpg" alt="Professional window cleaning in progress"
-            onerror="this.onerror=null;this.src='https://placehold.co/700x220/0288d1/fff?text=Window+Care'" />
+        <div class="ba-wrap" data-slider>
+          <div class="ba-before">
+            <img src="window-dirty.jpg" alt="Dusty streaky glass window before cleaning"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/616161/eee?text=Dirty+Window'" />
+          </div>
+          <div class="ba-after">
+            <img src="window%20cleaning.jpg" alt="Crystal-clear window after cleaning"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/0288d1/fff?text=Clean+Window'" />
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+          <div class="ba-handle"><svg viewBox="0 0 24 24">
+              <path d="M8 5l-1.5 1.5L11 11H2v2h9l-4.5 4.5L8 19l7-7-7-7zm8 0v14h2V5h-2z" />
+            </svg></div>
+          <div class="ba-hint">← Drag to compare →</div>
         </div>
         <div class="svc-body">
           <img class="svc-ico" src="window%20cleaning.jpg" alt="Window being cleaned for a clear finish" loading="lazy"
@@ -3875,12 +3928,26 @@
 
       <!-- 8. VACUUM CLEANING -->
       <div class="svc-card">
-        <div class="ba-wrap service-photo" data-caption="Carpet &amp; upholstery care">
-          <img src="vacuum2.webp" alt="Vacuum cleaner being used on a carpet"
-            onerror="this.onerror=null;this.src='https://placehold.co/700x220/4527a0/fff?text=Carpet+Care'" />
+        <div class="ba-wrap" data-slider>
+          <div class="ba-before">
+            <img src="vacuum2.webp" alt="Carpet being vacuum cleaned"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/4527a0/fff?text=Vacuuming'" />
+          </div>
+          <div class="ba-after">
+            <img src="vacuum-clean.jpg" alt="Spotless freshly vacuumed carpet and sofa"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x220/1565c0/fff?text=Clean+Carpet'" />
+          </div>
+          <span class="ba-label before">Before</span>
+          <span class="ba-label after">After</span>
+          <div class="ba-divider"></div>
+          <div class="ba-handle"><svg viewBox="0 0 24 24">
+              <path d="M8 5l-1.5 1.5L11 11H2v2h9l-4.5 4.5L8 19l7-7-7-7zm8 0v14h2V5h-2z" />
+            </svg></div>
+          <div class="ba-hint">← Drag to compare →</div>
         </div>
         <div class="svc-body">
-          <div class="svc-ico">🧲</div>
+          <img class="svc-ico" src="vacuum-clean.jpg" alt="Freshly vacuumed rug and sofa" loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/160x160/e9ece4/344b38?text=Carpet+Care'" />
           <h3>Vacuum Cleaning</h3>
           <p>Industrial vacuum cleaning for upholstery, rugs, car seats and all fabric surfaces.</p>
           <div class="svc-price"><span>Quote on request</span></div>
@@ -3892,14 +3959,11 @@
       <div class="svc-card">
         <div class="ba-wrap" data-slider>
           <div class="ba-before">
-            <img
-              src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=700"
-              alt="Messy dirty office before cleaning"
+            <img src="office-dirty.jpg" alt="Messy dusty office before cleaning"
               onerror="this.onerror=null;this.src='https://placehold.co/700x220/455a64/eee?text=Messy+Office+Before'" />
           </div>
           <div class="ba-after">
-            <img src="https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&w=700"
-              alt="Clean tidy professional office after cleaning"
+            <img src="office-clean.jpg" alt="Clean tidy professional office after cleaning"
               onerror="this.onerror=null;this.src='https://placehold.co/700x220/1a237e/fff?text=Clean+Office+After'" />
           </div>
           <span class="ba-label before">Before</span>
@@ -3911,7 +3975,8 @@
           <div class="ba-hint">← Drag to compare →</div>
         </div>
         <div class="svc-body">
-          <div class="svc-ico">🏢</div>
+          <img class="svc-ico" src="office-clean.jpg" alt="Clean organized office workspace" loading="lazy"
+            onerror="this.onerror=null;this.src='https://placehold.co/160x160/e9ece4/344b38?text=Office+Care'" />
           <h3>Office Cleaning</h3>
           <p>Complete commercial cleaning for offices, schools and business premises — on your schedule.</p>
           <div class="svc-price"><span>Quote on request</span></div>
