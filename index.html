@@ -3910,13 +3910,12 @@
                 placeholder="e.g. Sunrise Apartments" required /></div>
             <div class="field"><label>Room / House Number *</label><input type="text" id="froom"
                 placeholder="e.g. Room B4 / House 12" required /></div>
-            <div class="field"><label>Floor / Level</label><input type="text" id="ffloor"
+            <div class="field"><label>Floor / Level (optional)</label><input type="text" id="ffloor"
                 placeholder="e.g. Ground Floor, 2nd Floor" /></div>
-            <div class="field"><label>Picking Date *</label><input type="date" id="fdate" required /></div>
             <div class="field">
-              <label>Preferred Picking Time *</label>
-              <select id="ftime" required>
-                <option value="">-- Select picking time --</option>
+              <label>Preferred Picking Time (optional)</label>
+              <select id="ftime">
+                <option value="">-- Select picking time (optional) --</option>
                 <option>8:00 AM</option>
                 <option>9:00 AM</option>
                 <option>10:00 AM</option>
@@ -4277,13 +4276,6 @@
       if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
     });
 
-    // ── MIN DATE ──
-    const dateInput = document.getElementById('fdate');
-    if (dateInput) {
-      const today = new Date();
-      dateInput.min = today.toISOString().split('T')[0];
-    }
-
     // ── CYCLIC HERO IMAGE ROTATION ──
     const heroSlides = document.querySelectorAll('.hero-slide');
     if (heroSlides.length) {
@@ -4376,13 +4368,8 @@
       const building = document.getElementById('fbuilding').value.trim();
       const room = document.getElementById('froom').value.trim();
       const floor = document.getElementById('ffloor').value.trim() || 'N/A';
-      const date = document.getElementById('fdate').value;
-      const time = document.getElementById('ftime').value;
+      const time = document.getElementById('ftime').value || 'Not specified';
       const notes = document.getElementById('fnotes').value.trim() || 'None';
-      const dateParts = date.split('-').map(Number);
-      const formattedDate = dateParts.length === 3
-        ? new Date(dateParts[0], dateParts[1] - 1, dateParts[2]).toLocaleDateString()
-        : date;
       const orderDetails = [
         `Name: ${name}`,
         `Phone: ${phone}`,
@@ -4390,7 +4377,6 @@
         `Building / estate: ${building}`,
         `Room / house: ${room}`,
         `Floor / level: ${floor}`,
-        `Picking date: ${formattedDate}`,
         `Picking time: ${time}`,
         `Services: ${svcs}`,
         `Special instructions: ${notes}`
@@ -4416,7 +4402,6 @@
           ['Building / estate', building],
           ['Room / house', room],
           ['Floor / level', floor],
-          ['Picking date', formattedDate],
           ['Picking time', time],
           ['Services', svcs],
           ['Special instructions', notes]
