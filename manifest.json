@@ -1,0 +1,17 @@
+{
+  "name": "CarlTech Laundry Hub",
+  "short_name": "CarlTech",
+  "description": "Fresh, spotless homes and workspaces in Kutus, Kirinyaga County.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#142c24",
+  "theme_color": "#142c24",
+  "icons": [
+    {
+      "src": "carltech-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

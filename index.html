@@ -41,6 +41,9 @@
     content="Fresh, spotless homes and workspaces in Kutus. Book laundry &amp; cleaning online." />
   <meta name="twitter:image" content="https://carltechlaundryhub.online/carltech-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="carltech-logo.jpg" />
+  <link rel="apple-touch-icon" href="carltech-logo.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#142c24" />
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
@@ -3634,6 +3637,26 @@
         padding: 1.4rem;
       }
     }
+
+    .price-estimate-box {
+      margin-top: .85rem;
+      padding: .85rem 1rem;
+      border-radius: 12px;
+      background: #edf5ef;
+      border: 1.5px solid #c6dccb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      font-size: .88rem;
+      color: #1c3526;
+    }
+
+    .price-estimate-box strong {
+      font-size: 1rem;
+      color: #14532d;
+    }
   </style>
 </head>
 
@@ -3856,7 +3879,7 @@
           <p>Full wash, dry and fold for all clothing — casual, uniforms, delicates and more. Stains treated
             professionally.</p>
           <div class="svc-price"><span>From KSh 201 (Medium basket)</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Clothes Laundry">Book Now →</a>
           <a href="#clothes-video-demo" class="svc-link">🎥 Watch Demo</a>
         </div>
       </div>
@@ -3887,7 +3910,7 @@
           <h3>Sofa &amp; Couch Cleaning</h3>
           <p>Deep steam and shampoo cleaning removes stains, odours and allergens from all sofa sizes.</p>
           <div class="svc-price"><span>From KSh 433 (1-seater)</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Sofa Cleaning">Book Now →</a>
         </div>
       </div>
 
@@ -3916,7 +3939,7 @@
           <h3>Pillow Cleaning</h3>
           <p>Thorough wash and dry restoring softness, whiteness and freshness to all pillow types.</p>
           <div class="svc-price"><span>KSh 49 per pillow</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Pillow Cleaning">Book Now →</a>
         </div>
       </div>
 
@@ -3947,7 +3970,7 @@
           <h3>Mat &amp; Carpet Cleaning</h3>
           <p>Pressure wash and deep scrub for fluffy mats, hard mats and carpets — mud, stains and dirt gone.</p>
           <div class="svc-price"><span>Fluffy KSh 149 &nbsp;|&nbsp; Hard KSh 299</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Mat & Carpet">Book Now →</a>
         </div>
       </div>
 
@@ -3978,7 +4001,7 @@
           <h3>Shoe Cleaning</h3>
           <p>Expert hand-cleaning for sneakers, leather shoes, heels and boots — restored to like-new condition.</p>
           <div class="svc-price"><span>KSh 67 per pair</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Shoe Cleaning">Book Now →</a>
           <a href="#shoe-video-demo" class="svc-link">🎥 Watch Demo</a>
         </div>
       </div>
@@ -4008,7 +4031,7 @@
           <h3>Floor Cleaning</h3>
           <p>Professional scrubbing and mopping for tiles, concrete and hardwood floors of any room size.</p>
           <div class="svc-price"><span>Price depends on room size</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Floor Cleaning">Book Now →</a>
         </div>
       </div>
 
@@ -4037,7 +4060,7 @@
           <h3>Window Cleaning</h3>
           <p>Crystal-clear, streak-free window cleaning for homes, offices and commercial premises.</p>
           <div class="svc-price"><span>Price depends on window size</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Window Cleaning">Book Now →</a>
         </div>
       </div>
 
@@ -4066,7 +4089,7 @@
           <h3>Vacuum Cleaning</h3>
           <p>Industrial vacuum cleaning for upholstery, rugs, car seats and all fabric surfaces.</p>
           <div class="svc-price"><span>Quote on request</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Vacuum Cleaning">Book Now →</a>
           <a href="#vacuum-video-demo" class="svc-link">🎥 Watch Demo</a>
         </div>
       </div>
@@ -4096,7 +4119,7 @@
           <h3>Office Cleaning</h3>
           <p>Complete commercial cleaning for offices, schools and business premises — on your schedule.</p>
           <div class="svc-price"><span>Quote on request</span></div>
-          <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#booking" class="svc-link" data-book-service="Office Cleaning">Book Now →</a>
         </div>
       </div>
 
@@ -4112,7 +4135,7 @@
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="vacuumMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="vacuumPlayBtn">⏸ Pause Video</button>
-          <a href="#booking" class="btn-p">📅 Book Vacuum Cleaning</a>
+          <a href="#booking" class="btn-p" data-book-service="Vacuum Cleaning">📅 Book Vacuum Cleaning</a>
         </div>
       </div>
       <div class="vacuum-video-box" id="vacuumVideoBox">
@@ -4131,7 +4154,7 @@
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="clothesMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="clothesPlayBtn">⏸ Pause Video</button>
-          <a href="#booking" class="btn-p">📅 Book Clothes Laundry</a>
+          <a href="#booking" class="btn-p" data-book-service="Clothes Laundry">📅 Book Clothes Laundry</a>
         </div>
       </div>
       <div class="vacuum-video-box" id="clothesVideoBox" style="max-width:620px;aspect-ratio:16/9">
@@ -4148,7 +4171,7 @@
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="shoeMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="shoePlayBtn">⏸ Pause Video</button>
-          <a href="#booking" class="btn-p">📅 Book Shoe Cleaning</a>
+          <a href="#booking" class="btn-p" data-book-service="Shoe Cleaning">📅 Book Shoe Cleaning</a>
         </div>
       </div>
       <div class="vacuum-video-box" id="shoeVideoBox">
@@ -4291,6 +4314,10 @@
                     Cleaning</span></label>
                 <label class="check-item"><input type="checkbox" name="svc" value="Office Cleaning" /><span>🏢 Office
                     Cleaning</span></label>
+              </div>
+              <div class="price-estimate-box" id="priceEstimateBox" aria-live="polite">
+                <span>Estimated starting rate:</span>
+                <strong id="priceEstimateValue">Select a service above</strong>
               </div>
             </div>
             <div class="field form-full">
@@ -4867,6 +4894,54 @@
       );
     });
 
+    // ── AUTO-SELECT SERVICE & LIVE PRICE ESTIMATOR ──
+    const SERVICE_BASE_PRICES = {
+      'Clothes Laundry': 201,
+      'Sofa Cleaning': 433,
+      'Pillow Cleaning': 49,
+      'Mat & Carpet': 149,
+      'Shoe Cleaning': 67,
+      'Floor Cleaning': null,
+      'Window Cleaning': null,
+      'Vacuum Cleaning': null,
+      'Office Cleaning': null
+    };
+
+    function getPriceEstimateText() {
+      const checked = Array.from(document.querySelectorAll('input[name="svc"]:checked')).map(c => c.value);
+      if (!checked.length) return 'Select a service above';
+      let total = 0;
+      let hasQuote = false;
+      checked.forEach(svc => {
+        const price = SERVICE_BASE_PRICES[svc];
+        if (typeof price === 'number') total += price;
+        else hasQuote = true;
+      });
+      if (total > 0 && hasQuote) return `From KSh ${total.toLocaleString()} + quote items`;
+      if (total > 0) return `From KSh ${total.toLocaleString()}`;
+      return 'Quote on request';
+    }
+
+    function updatePriceEstimate() {
+      const el = document.getElementById('priceEstimateValue');
+      if (el) el.textContent = getPriceEstimateText();
+    }
+
+    document.querySelectorAll('input[name="svc"]').forEach(cb => {
+      cb.addEventListener('change', updatePriceEstimate);
+    });
+
+    document.querySelectorAll('[data-book-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        const svc = link.getAttribute('data-book-service');
+        const checkbox = document.querySelector(`input[name="svc"][value="${svc}"]`);
+        if (checkbox) {
+          checkbox.checked = true;
+          updatePriceEstimate();
+        }
+      });
+    });
+
     // ── WHATSAPP BOOKING ──
     document.getElementById('bookingForm')?.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -4885,6 +4960,7 @@
       const floor = document.getElementById('ffloor').value.trim() || 'N/A';
       const time = document.getElementById('ftime').value || 'Not specified';
       const liveLocation = document.getElementById('flocation')?.value.trim() || 'Not shared';
+      const priceEstimate = getPriceEstimateText();
       const notes = document.getElementById('fnotes').value.trim() || 'None';
       const orderDetails = [
         `Name: ${name}`,
@@ -4896,6 +4972,7 @@
         `Picking time: ${time}`,
         `Live location pin: ${liveLocation}`,
         `Services: ${svcs}`,
+        `Estimated starting rate: ${priceEstimate}`,
         `Special instructions: ${notes}`
       ].join('\n');
       const whatsappNumber = '254738879916';
@@ -4922,6 +4999,7 @@
           ['Picking time', time],
           ['Live location', liveLocation],
           ['Services', svcs],
+          ['Estimated rate', priceEstimate],
           ['Special instructions', notes]
         ].forEach(([label, value]) => {
           const term = document.createElement('dt');
