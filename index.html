@@ -3857,6 +3857,7 @@
             professionally.</p>
           <div class="svc-price"><span>From KSh 201 (Medium basket)</span></div>
           <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#clothes-video-demo" class="svc-link">🎥 Watch Demo</a>
         </div>
       </div>
 
@@ -4102,9 +4103,11 @@
 
     <div class="vacuum-demo-wrap" id="vacuum-video-demo">
       <div class="vacuum-demo-info">
-        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">🎥 Live Action Demo</span>
+        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">🎥
+          Live Action Demo</span>
         <h3>How We Do Vacuum Cleaning</h3>
-        <p>Watch our deep-extraction vacuuming process lifting embedded dust, pet hair, and allergens from carpets and upholstery. Video voice is muted and paired with gentle generated cleaning music.</p>
+        <p>Watch our deep-extraction vacuuming process lifting embedded dust, pet hair, and allergens from carpets and
+          upholstery. Video voice is muted and paired with gentle generated cleaning music.</p>
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="vacuumMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="vacuumPlayBtn">⏸ Pause Video</button>
@@ -4112,7 +4115,25 @@
         </div>
       </div>
       <div class="vacuum-video-box" id="vacuumVideoBox">
-        <video id="vacuumDemoVideo" src="vacuum-cleaning-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+        <video id="vacuumDemoVideo" src="vacuum-cleaning-demo.mp4" autoplay muted loop playsinline
+          preload="metadata"></video>
+      </div>
+    </div>
+
+    <div class="vacuum-demo-wrap" id="clothes-video-demo">
+      <div class="vacuum-demo-info">
+        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">🫧 Machine Wash Demo</span>
+        <h3>Clothes Washing in Action</h3>
+        <p>Fabric-safe machine washing with gentle cycles, quality detergents, and thorough rinsing — leaving your clothes fresh, clean, and ready to wear.</p>
+        <div class="vacuum-demo-controls">
+          <button type="button" class="vd-btn" id="clothesMusicBtn">🎵 Play Sweet Music</button>
+          <button type="button" class="vd-btn" id="clothesPlayBtn">⏸ Pause Video</button>
+          <a href="#booking" class="btn-p">📅 Book Clothes Laundry</a>
+        </div>
+      </div>
+      <div class="vacuum-video-box" id="clothesVideoBox" style="max-width:620px;aspect-ratio:16/9">
+        <video id="clothesDemoVideo" src="clothes-machine-demo.mp4" autoplay muted loop playsinline
+          preload="metadata"></video>
       </div>
     </div>
   </section>
@@ -4680,36 +4701,37 @@
 
     // ── VACUUM DEMO VIDEO & SWEET GENERATED MUSIC ──
     (function () {
-      const video = document.getElementById('vacuumDemoVideo');
-      const box = document.getElementById('vacuumVideoBox');
-      const musicBtn = document.getElementById('vacuumMusicBtn');
-      const playBtn = document.getElementById('vacuumPlayBtn');
-      if (!video || !box) return;
-
-      function keepVideoSilent() {
-        video.muted = true;
-        video.volume = 0;
+      function setupSilentDemoVideo(videoId, boxId, playBtnId) {
+        const v = document.getElementById(videoId);
+        const b = document.getElementById(boxId);
+        const pb = document.getElementById(playBtnId);
+        if (!v || !b) return;
+        const silence = () => { v.muted = true; v.volume = 0; };
+        silence();
+        v.addEventListener('play', silence);
+        v.addEventListener('volumechange', silence);
+        v.addEventListener('loadedmetadata', () => {
+          if (v.videoWidth && v.videoHeight) {
+            b.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+            b.style.maxWidth = v.videoWidth >= v.videoHeight ? '620px' : '320px';
+          }
+        });
+        pb?.addEventListener('click', () => {
+          if (v.paused) {
+            v.play();
+            pb.textContent = '⏸ Pause Video';
+          } else {
+            v.pause();
+            pb.textContent = '▶ Play Video';
+          }
+        });
       }
-      keepVideoSilent();
-      video.addEventListener('play', keepVideoSilent);
-      video.addEventListener('volumechange', keepVideoSilent);
 
-      video.addEventListener('loadedmetadata', () => {
-        if (video.videoWidth && video.videoHeight) {
-          box.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
-          box.style.maxWidth = video.videoWidth >= video.videoHeight ? '620px' : '320px';
-        }
-      });
+      setupSilentDemoVideo('vacuumDemoVideo', 'vacuumVideoBox', 'vacuumPlayBtn');
+      setupSilentDemoVideo('clothesDemoVideo', 'clothesVideoBox', 'clothesPlayBtn');
 
-      playBtn?.addEventListener('click', () => {
-        if (video.paused) {
-          video.play();
-          playBtn.textContent = '⏸ Pause Video';
-        } else {
-          video.pause();
-          playBtn.textContent = '▶ Play Video';
-        }
-      });
+      const musicBtn = document.getElementById('vacuumMusicBtn');
+      const clothesMusicBtn = document.getElementById('clothesMusicBtn');
 
       let audioCtx = null;
       let musicTimer = null;
@@ -4750,26 +4772,34 @@
         });
       }
 
-      musicBtn?.addEventListener('click', async () => {
+      async function toggleSweetMusic() {
         if (!isPlayingMusic) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (!AudioContextClass) return;
           if (!audioCtx) audioCtx = new AudioContextClass();
           if (audioCtx.state === 'suspended') await audioCtx.resume();
           isPlayingMusic = true;
-          keepVideoSilent();
           playChordBar();
           musicTimer = setInterval(playChordBar, 2600);
-          musicBtn.textContent = '🔇 Mute Sweet Music';
-          musicBtn.classList.add('is-on');
+          [musicBtn, clothesMusicBtn].forEach(btn => {
+            if (!btn) return;
+            btn.textContent = '🔇 Mute Sweet Music';
+            btn.classList.add('is-on');
+          });
         } else {
           isPlayingMusic = false;
           clearInterval(musicTimer);
           musicTimer = null;
-          musicBtn.textContent = '🎵 Play Sweet Music';
-          musicBtn.classList.remove('is-on');
+          [musicBtn, clothesMusicBtn].forEach(btn => {
+            if (!btn) return;
+            btn.textContent = '🎵 Play Sweet Music';
+            btn.classList.remove('is-on');
+          });
         }
-      });
+      }
+
+      musicBtn?.addEventListener('click', toggleSweetMusic);
+      clothesMusicBtn?.addEventListener('click', toggleSweetMusic);
     })();
 
     // ── LIVE LOCATION SHARING ──
