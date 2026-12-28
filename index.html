@@ -3979,6 +3979,7 @@
           <p>Expert hand-cleaning for sneakers, leather shoes, heels and boots — restored to like-new condition.</p>
           <div class="svc-price"><span>KSh 67 per pair</span></div>
           <a href="#booking" class="svc-link">Book Now →</a>
+          <a href="#shoe-video-demo" class="svc-link">🎥 Watch Demo</a>
         </div>
       </div>
 
@@ -4122,9 +4123,11 @@
 
     <div class="vacuum-demo-wrap" id="clothes-video-demo">
       <div class="vacuum-demo-info">
-        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">🫧 Machine Wash Demo</span>
+        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">🫧
+          Machine Wash Demo</span>
         <h3>Clothes Washing in Action</h3>
-        <p>Fabric-safe machine washing with gentle cycles, quality detergents, and thorough rinsing — leaving your clothes fresh, clean, and ready to wear.</p>
+        <p>Fabric-safe machine washing with gentle cycles, quality detergents, and thorough rinsing — leaving your
+          clothes fresh, clean, and ready to wear.</p>
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="clothesMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="clothesPlayBtn">⏸ Pause Video</button>
@@ -4133,6 +4136,23 @@
       </div>
       <div class="vacuum-video-box" id="clothesVideoBox" style="max-width:620px;aspect-ratio:16/9">
         <video id="clothesDemoVideo" src="clothes-machine-demo.mp4" autoplay muted loop playsinline
+          preload="metadata"></video>
+      </div>
+    </div>
+
+    <div class="vacuum-demo-wrap" id="shoe-video-demo">
+      <div class="vacuum-demo-info">
+        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">👟 Shoe Care Demo</span>
+        <h3>How We Do Shoe Cleaning</h3>
+        <p>See how we carefully brush, scrub soles, treat stubborn stains, and restore sneakers, leather shoes, and boots so they look fresh and spotless again.</p>
+        <div class="vacuum-demo-controls">
+          <button type="button" class="vd-btn" id="shoeMusicBtn">🎵 Play Sweet Music</button>
+          <button type="button" class="vd-btn" id="shoePlayBtn">⏸ Pause Video</button>
+          <a href="#booking" class="btn-p">📅 Book Shoe Cleaning</a>
+        </div>
+      </div>
+      <div class="vacuum-video-box" id="shoeVideoBox">
+        <video id="shoeDemoVideo" src="shoe-cleaning-demo.mp4" autoplay muted loop playsinline
           preload="metadata"></video>
       </div>
     </div>
@@ -4729,9 +4749,11 @@
 
       setupSilentDemoVideo('vacuumDemoVideo', 'vacuumVideoBox', 'vacuumPlayBtn');
       setupSilentDemoVideo('clothesDemoVideo', 'clothesVideoBox', 'clothesPlayBtn');
+      setupSilentDemoVideo('shoeDemoVideo', 'shoeVideoBox', 'shoePlayBtn');
 
       const musicBtn = document.getElementById('vacuumMusicBtn');
       const clothesMusicBtn = document.getElementById('clothesMusicBtn');
+      const shoeMusicBtn = document.getElementById('shoeMusicBtn');
 
       let audioCtx = null;
       let musicTimer = null;
@@ -4781,7 +4803,7 @@
           isPlayingMusic = true;
           playChordBar();
           musicTimer = setInterval(playChordBar, 2600);
-          [musicBtn, clothesMusicBtn].forEach(btn => {
+          [musicBtn, clothesMusicBtn, shoeMusicBtn].forEach(btn => {
             if (!btn) return;
             btn.textContent = '🔇 Mute Sweet Music';
             btn.classList.add('is-on');
@@ -4790,7 +4812,7 @@
           isPlayingMusic = false;
           clearInterval(musicTimer);
           musicTimer = null;
-          [musicBtn, clothesMusicBtn].forEach(btn => {
+          [musicBtn, clothesMusicBtn, shoeMusicBtn].forEach(btn => {
             if (!btn) return;
             btn.textContent = '🎵 Play Sweet Music';
             btn.classList.remove('is-on');
@@ -4800,6 +4822,7 @@
 
       musicBtn?.addEventListener('click', toggleSweetMusic);
       clothesMusicBtn?.addEventListener('click', toggleSweetMusic);
+      shoeMusicBtn?.addEventListener('click', toggleSweetMusic);
     })();
 
     // ── LIVE LOCATION SHARING ──
