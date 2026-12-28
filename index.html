@@ -3297,26 +3297,26 @@
     }
 
     .f-bulb:nth-child(4n+1) {
-      color: #ff4d4d;
-      background: #ff4d4d;
+      color: #fde047;
+      background: #fde047;
       animation-delay: 0s
     }
 
     .f-bulb:nth-child(4n+2) {
-      color: #ffd54f;
-      background: #ffd54f;
+      color: #f59e0b;
+      background: #f59e0b;
       animation-delay: .45s
     }
 
     .f-bulb:nth-child(4n+3) {
-      color: #2ecc71;
-      background: #2ecc71;
+      color: #10b981;
+      background: #10b981;
       animation-delay: .9s
     }
 
     .f-bulb:nth-child(4n+4) {
-      color: #4dd0e1;
-      background: #4dd0e1;
+      color: #e0f2fe;
+      background: #e0f2fe;
       animation-delay: 1.35s
     }
 
@@ -3331,30 +3331,39 @@
     .flake {
       position: absolute;
       top: -8vh;
-      color: rgba(255, 255, 255, .78);
+      color: rgba(253, 224, 71, .88);
       font-size: 1rem;
       user-select: none;
-      text-shadow: 0 0 8px rgba(255, 255, 255, .45);
+      text-shadow: 0 0 12px rgba(250, 204, 21, .65);
       animation: snowFall linear infinite
     }
 
+    @keyframes nyShimmer {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+
     .festive-banner {
-      background: linear-gradient(90deg, #7f1d1d 0%, #14532d 42%, #0f3d2e 65%, #92400e 100%);
+      background: linear-gradient(110deg, #071a2b 0%, #103b2e 32%, #78350f 68%, #071a2b 100%);
+      background-size: 220% 220%;
+      animation: nyShimmer 9s ease infinite;
       color: #fff;
-      padding: .75rem 5%;
+      padding: .85rem 5%;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: .9rem;
+      gap: .85rem;
       flex-wrap: wrap;
       text-align: center;
-      border-bottom: 2px solid rgba(249, 168, 37, .45);
+      border-bottom: 2px solid rgba(250, 204, 21, .55);
+      box-shadow: 0 8px 24px rgba(7, 26, 43, .22);
       position: relative;
       z-index: 3
     }
 
     .festive-banner-text {
-      font-size: .86rem;
+      font-size: .88rem;
       font-weight: 600;
       letter-spacing: .02em;
       color: #fef9c3
@@ -3365,15 +3374,28 @@
     }
 
     .festive-2027-pill {
-      background: linear-gradient(135deg, #f9a825, #fde047);
-      color: #14251f;
-      font-size: .72rem;
+      background: linear-gradient(135deg, #f59e0b, #fde047, #fef08a);
+      color: #0f2419;
+      font-size: .73rem;
       font-weight: 800;
       letter-spacing: .08em;
       text-transform: uppercase;
-      padding: .24rem .75rem;
+      padding: .28rem .85rem;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .22)
+      box-shadow: 0 4px 16px rgba(250, 204, 21, .35)
+    }
+
+    .ny-countdown {
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(253, 224, 71, .45);
+      color: #fef08a;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      padding: .26rem .75rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      font-variant-numeric: tabular-nums;
     }
 
     .festive-close {
@@ -3400,17 +3422,18 @@
       display: inline-flex;
       align-items: center;
       gap: .45rem;
-      background: linear-gradient(135deg, rgba(185, 28, 28, .28), rgba(21, 128, 61, .28));
-      border: 1px solid rgba(253, 224, 71, .45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, .22), rgba(16, 185, 129, .24));
+      border: 1px solid rgba(253, 224, 71, .55);
       color: #fef08a;
-      padding: .35rem .95rem;
+      padding: .38rem 1rem;
       border-radius: 999px;
       font-size: .73rem;
       font-weight: 700;
       letter-spacing: .06em;
       text-transform: uppercase;
       margin-bottom: .85rem;
-      margin-right: .5rem
+      margin-right: .5rem;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, .16)
     }
 
     @media(max-width:600px) {
@@ -3568,38 +3591,38 @@
     <span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span><span class="f-bulb"></span>
   </div>
   <div class="festive-snow" aria-hidden="true">
-    <span class="flake" style="left:4%;animation-duration:11s;animation-delay:0s;font-size:.9rem">❄</span>
-    <span class="flake" style="left:11%;animation-duration:14s;animation-delay:2s;font-size:1.1rem">✨</span>
-    <span class="flake" style="left:19%;animation-duration:10s;animation-delay:4s;font-size:.8rem">❅</span>
-    <span class="flake" style="left:27%;animation-duration:13s;animation-delay:1s;font-size:1rem">❄</span>
-    <span class="flake" style="left:36%;animation-duration:12s;animation-delay:5s;font-size:.85rem">✦</span>
-    <span class="flake" style="left:45%;animation-duration:15s;animation-delay:3s;font-size:1.05rem">❄</span>
-    <span class="flake" style="left:54%;animation-duration:11.5s;animation-delay:6s;font-size:.9rem">❅</span>
+    <span class="flake" style="left:4%;animation-duration:11s;animation-delay:0s;font-size:.95rem">✨</span>
+    <span class="flake" style="left:11%;animation-duration:14s;animation-delay:2s;font-size:1.1rem">🎆</span>
+    <span class="flake" style="left:19%;animation-duration:10s;animation-delay:4s;font-size:.85rem">✦</span>
+    <span class="flake" style="left:27%;animation-duration:13s;animation-delay:1s;font-size:1rem">⭐</span>
+    <span class="flake" style="left:36%;animation-duration:12s;animation-delay:5s;font-size:.9rem">✨</span>
+    <span class="flake" style="left:45%;animation-duration:15s;animation-delay:3s;font-size:1.05rem">🥂</span>
+    <span class="flake" style="left:54%;animation-duration:11.5s;animation-delay:6s;font-size:.9rem">✦</span>
     <span class="flake" style="left:63%;animation-duration:13.5s;animation-delay:1.5s;font-size:1rem">✨</span>
-    <span class="flake" style="left:72%;animation-duration:10.5s;animation-delay:3.5s;font-size:.85rem">❄</span>
-    <span class="flake" style="left:81%;animation-duration:14.5s;animation-delay:0.8s;font-size:1.1rem">❅</span>
-    <span class="flake" style="left:89%;animation-duration:12.5s;animation-delay:4.2s;font-size:.9rem">❄</span>
-    <span class="flake" style="left:95%;animation-duration:11s;animation-delay:2.6s;font-size:.95rem">✨</span>
+    <span class="flake" style="left:72%;animation-duration:10.5s;animation-delay:3.5s;font-size:.85rem">🎆</span>
+    <span class="flake" style="left:81%;animation-duration:14.5s;animation-delay:0.8s;font-size:1.1rem">⭐</span>
+    <span class="flake" style="left:89%;animation-duration:12.5s;animation-delay:4.2s;font-size:.9rem">✨</span>
+    <span class="flake" style="left:95%;animation-duration:11s;animation-delay:2.6s;font-size:.95rem">✦</span>
   </div>
 
   <div class="top-marquee" aria-label="Brand message marquee">
     <div class="top-marquee-track">
-      <span>🎄 Merry Christmas Kutus</span>
-      <span>🇰🇪 Happy New Election Year 2027</span>
+      <span>🎆 Happy New Year 2027 Kutus</span>
+      <span>🇰🇪 Happy New Election Year 2027 — Vote Responsibly</span>
       <span>We don't just clean</span>
       <span>We deliver freshness</span>
-      <span>🎄 Merry Christmas Kutus</span>
-      <span>🇰🇪 Happy New Election Year 2027</span>
+      <span>🎆 Happy New Year 2027 Kutus</span>
+      <span>🇰🇪 Happy New Election Year 2027 — Vote Responsibly</span>
       <span>We don't just clean</span>
       <span>We deliver freshness</span>
     </div>
   </div>
 
-  <div class="festive-banner" id="festiveBanner" role="region" aria-label="Holiday and 2027 greeting">
-    <span class="festive-2027-pill">🎄 Season's Greetings • 2027</span>
-    <span class="festive-banner-text"><strong>Merry Christmas</strong> &amp; a Peaceful, Prosperous <strong>Happy New
-        Election Year 2027</strong> from CarlTech Laundry Hub! 🇰🇪 ✨</span>
-    <button type="button" class="festive-close" aria-label="Dismiss holiday banner"
+  <div class="festive-banner" id="festiveBanner" role="region" aria-label="Happy New Year 2027 greeting">
+    <span class="festive-2027-pill">🎆 Happy New Year • 2027</span>
+    <span class="festive-banner-text">Wishing Kutus &amp; Kenya a bright, peaceful <strong>Happy New Election Year 2027</strong> — fresh spaces, fresh beginnings! 🇰🇪 🥂</span>
+    <span class="ny-countdown" id="nyCountdown">✨ Welcome 2027</span>
+    <button type="button" class="festive-close" aria-label="Dismiss New Year banner"
       onclick="document.getElementById('festiveBanner').style.display='none'">×</button>
   </div>
 
@@ -3626,7 +3649,7 @@
     <div class="particle p4"></div>
     <div class="particle p5"></div>
     <div class="hero-left">
-      <div class="hero-festive-tag">🎄 Merry Christmas &amp; Happy New Election Year 2027 🇰🇪</div>
+      <div class="hero-festive-tag">🎆 Happy New Year 2027 · Peaceful Election Year 🇰🇪</div>
       <div class="hero-badge"><span class="dot"></span> Premium Laundry &amp; Cleaning for Homes &amp; Offices</div>
       <h1>Fresh, spotless homes<br /><em>and workspaces with less hassle</em></h1>
       <p class="hero-desc">From everyday laundry to deep cleaning and upholstery care, CarlTech helps homes and
@@ -3637,7 +3660,7 @@
         <div class="hours-text">
           <p><strong>Picking:</strong> Mon – Sat &nbsp;|&nbsp; 8:00 AM – 2:30 PM</p>
           <p><strong>Dropping:</strong> 3:30 PM – 6:00 PM</p>
-          <p><strong>🎄 Holiday Hours:</strong> Closed Dec 25 &amp; Jan 1 · Open all other Mon–Sat days</p>
+          <p><strong>🎆 New Year Hours:</strong> Closed Jan 1 · Open all other Mon–Sat days</p>
         </div>
       </div>
       <div class="micro-trust">
@@ -4359,7 +4382,7 @@
             <h5>Hours</h5>
             <p>Mon – Sat: Picking 8:00 AM – 2:30 PM</p>
             <p>Dropping: 3:30 PM – 6:00 PM</p>
-            <p style="color:#fde047;font-size:.86rem;margin-top:.2rem">🎄 Holiday Hours: Closed Dec 25 &amp; Jan 1</p>
+            <p style="color:#fde047;font-size:.86rem;margin-top:.2rem">🎆 New Year Hours: Closed Jan 1 · Open Mon–Sat</p>
           </div>
         </div>
       </div>
@@ -4420,8 +4443,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026–2027 CarlTech Laundry Hub. All rights reserved. | Kutus, Kirinyaga County, Kenya</p>
-      <p>🎄 Merry Christmas &amp; Happy New Election Year 2027! 🇰🇪</p>
+      <p>© 2027 CarlTech Laundry Hub. All rights reserved. | Kutus, Kirinyaga County, Kenya</p>
+      <p>🎆 Happy New Election Year 2027 — Vote Responsibly! 🇰🇪</p>
     </div>
   </footer>
 
@@ -4526,6 +4549,27 @@
       });
     });
 
+    // ── NEW YEAR 2027 COUNTDOWN ──
+    (function () {
+      const el = document.getElementById('nyCountdown');
+      if (!el) return;
+      const target = new Date('2027-01-01T00:00:00+03:00').getTime();
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          el.textContent = '🥂 Happy New Year 2027! ✨';
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = `⏱️ 2027 in ${d}d ${h}h ${m}m ${s}s`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
     // ── LIVE LOCATION SHARING ──
     const shareLocationBtn = document.getElementById('shareLocationBtn');
     const locationInput = document.getElementById('flocation');
@@ -4600,7 +4644,7 @@
         `Special instructions: ${notes}`
       ].join('\n');
       const whatsappNumber = '254738879916';
-      const whatsappMessage = `NEW LAUNDRY / CLEANING ORDER\n\n${orderDetails}\n\nPicking hours: Monday–Saturday, 8:00 AM–2:30 PM\nDropping hours: 3:30 PM–6:00 PM\n\nPlease reply to ${name} at ${phone} to confirm this booking.\n\n🎄 Merry Christmas & wishing you the very best in the New Election Year 2027! Remember to vote responsibly for a peaceful & prosperous Kenya 🇰🇪.\n\nThank you,\nCarlTech Laundry Hub`;
+      const whatsappMessage = `NEW LAUNDRY / CLEANING ORDER\n\n${orderDetails}\n\nPicking hours: Monday–Saturday, 8:00 AM–2:30 PM\nDropping hours: 3:30 PM–6:00 PM\n\nPlease reply to ${name} at ${phone} to confirm this booking.\n\n🎆 Happy New Year 2027! Wishing you the very best in the New Election Year 2027 — remember to vote responsibly for a peaceful & prosperous Kenya 🇰🇪.\n\nThank you,\nCarlTech Laundry Hub`;
       const whatsappURL = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(whatsappMessage);
 
       const btn = document.querySelector('.submit-btn');
