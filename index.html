@@ -3659,13 +3659,26 @@
     }
 
     @keyframes typeBlink {
-      0%, 49% { opacity: 1 }
-      50%, 100% { opacity: 0 }
+
+      0%,
+      49% {
+        opacity: 1
+      }
+
+      50%,
+      100% {
+        opacity: 0
+      }
     }
 
     @keyframes goldSweep {
-      0% { background-position: 0% 50% }
-      100% { background-position: 200% 50% }
+      0% {
+        background-position: 0% 50%
+      }
+
+      100% {
+        background-position: 200% 50%
+      }
     }
 
     .anniversary-hero-strip {
@@ -3744,10 +3757,33 @@
       letter-spacing: .02em;
     }
 
+    .voice-welcome-btn {
+      margin-top: .95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1.5px solid rgba(253, 224, 71, .65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, .26), rgba(16, 185, 129, .26));
+      color: #fef08a;
+      font-family: 'Outfit', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      padding: .62rem 1.25rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .22s;
+    }
+
+    .voice-welcome-btn:hover {
+      background: #fde047;
+      color: #14251f;
+    }
+
     @media(max-width:600px) {
       .anniversary-hero-strip {
         padding: 1.4rem 4%;
       }
+
       .anniversary-frame {
         padding: 1.2rem .9rem;
       }
@@ -3837,8 +3873,12 @@
   <section class="anniversary-hero-strip" aria-label="One Year Anniversary Appreciation">
     <div class="anniversary-frame">
       <div class="anniversary-kicker">🏆 1 Year Anniversary • CarlTech Laundry Hub ✨</div>
-      <h2 class="anniversary-title"><span id="anniversaryTyped">ASANTE KWA KUA NASI MWAKA MMOJA</span><span class="anniversary-cursor" aria-hidden="true"></span></h2>
-      <p class="anniversary-sub">✨ Thank you, Kutus &amp; Kirinyaga, for trusting us with your freshness all year long! 🇰🇪 🥂</p>
+      <h2 class="anniversary-title"><span id="anniversaryTyped">ASANTE KWA KUA NASI MWAKA MMOJA</span><span
+          class="anniversary-cursor" aria-hidden="true"></span></h2>
+      <p class="anniversary-sub">✨ Thank you, Kutus &amp; Kirinyaga, for trusting us with your freshness all year long!
+        🇰🇪 🥂</p>
+      <button type="button" class="voice-welcome-btn" id="welcomeVoiceBtn">🎙️ Play Welcome Voiceover</button>
+      <audio id="welcomeVoiceover" src="welcome-voiceover.aac" preload="auto"></audio>
     </div>
   </section>
 
@@ -4268,9 +4308,11 @@
 
     <div class="vacuum-demo-wrap" id="shoe-video-demo">
       <div class="vacuum-demo-info">
-        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">👟 Shoe Care Demo</span>
+        <span class="sec-tag" style="background:rgba(253,224,71,.14);color:#fde047;border-color:rgba(253,224,71,.35)">👟
+          Shoe Care Demo</span>
         <h3>How We Do Shoe Cleaning</h3>
-        <p>See how we carefully brush, scrub soles, treat stubborn stains, and restore sneakers, leather shoes, and boots so they look fresh and spotless again.</p>
+        <p>See how we carefully brush, scrub soles, treat stubborn stains, and restore sneakers, leather shoes, and
+          boots so they look fresh and spotless again.</p>
         <div class="vacuum-demo-controls">
           <button type="button" class="vd-btn" id="shoeMusicBtn">🎵 Play Sweet Music</button>
           <button type="button" class="vd-btn" id="shoePlayBtn">⏸ Pause Video</button>
@@ -5153,6 +5195,68 @@
         }
       }
       step();
+    })();
+
+    // ── WELCOME VOICEOVER (PLAYS ONCE ON OPEN, THEN STOPS) ──
+    (function () {
+      const audio = document.getElementById('welcomeVoiceover');
+      const btn = document.getElementById('welcomeVoiceBtn');
+      if (!audio || !btn) return;
+
+      let hasPlayed = false;
+      let stoppedManually = false;
+
+      function setBtnState(text) {
+        btn.textContent = text;
+      }
+
+      function tryStartVoiceover() {
+        if (hasPlayed || stoppedManually) return;
+        audio.play().then(() => {
+          hasPlayed = true;
+          setBtnState('🔊 Playing Welcome Message... (Tap to Stop)');
+        }).catch(() => {
+          setBtnState('🎙️ Tap to Hear Our 1-Year Welcome Message');
+        });
+      }
+
+      audio.addEventListener('ended', () => {
+        hasPlayed = true;
+        audio.pause();
+        audio.currentTime = 0;
+        setBtnState('✅ Welcome Message Complete');
+      });
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!audio.paused) {
+          stoppedManually = true;
+          hasPlayed = true;
+          audio.pause();
+          audio.currentTime = 0;
+          setBtnState('🎙️ Replay Welcome Voiceover');
+        } else {
+          stoppedManually = false;
+          audio.currentTime = 0;
+          audio.play().then(() => {
+            hasPlayed = true;
+            setBtnState('🔊 Playing Welcome Message... (Tap to Stop)');
+          }).catch(() => {});
+        }
+      });
+
+      tryStartVoiceover();
+
+      function playOnFirstGesture() {
+        if (!hasPlayed && !stoppedManually && audio.paused) {
+          tryStartVoiceover();
+        }
+        window.removeEventListener('pointerdown', playOnFirstGesture);
+        window.removeEventListener('keydown', playOnFirstGesture);
+      }
+
+      window.addEventListener('pointerdown', playOnFirstGesture, { once: true });
+      window.addEventListener('keydown', playOnFirstGesture, { once: true });
     })();
   </script>
 </body>
